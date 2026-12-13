@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mini-Projet Webmapping — Mohamed Ait Abdelmalik</title>
+  <meta name="description" content="Mini-projet de webmapping : carte web interactive de la région Casablanca-Settat (Leaflet, GeoJSON, GeoServer WMS/WFS, Geoman). Réalisé par Mohamed Ait Abdelmalik, spécialiste en géomatique.">
+
+  <meta name="theme-color" content="#0a1128">
+
+  <!-- Favicon -->
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="images/favicon/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="images/favicon/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="images/favicon/favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="images/favicon/apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css"
+        integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@geoman-io/leaflet-geoman-free@2.17.0/dist/leaflet-geoman.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+
+  <!-- ============ PANNEAU LATÉRAL ============ -->
+  <aside class="panel">
+
+    <header class="hero">
+      <svg class="contours" viewBox="0 0 400 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <g fill="none" stroke="currentColor" stroke-width="1">
+          <path d="M-20 200 C60 150 120 230 200 180 S340 120 420 170"/>
+          <path d="M-20 178 C60 128 120 208 200 158 S340 98 420 148"/>
+          <path d="M-20 156 C60 106 120 186 200 136 S340 76 420 126"/>
+          <path d="M-20 134 C60 84 120 164 200 114 S340 54 420 104"/>
+          <path d="M-20 112 C60 62 120 142 200 92 S340 32 420 82"/>
+          <path d="M-20 90 C60 40 120 120 200 70 S340 10 420 60"/>
+          <path d="M-20 224 C60 174 120 254 200 204 S340 144 420 194"/>
+        </g>
+      </svg>
+
+      <p class="eyebrow"><span class="pulse"></span> Mini-Projet · Webmapping</p>
+      <h1>Mohamed<br><span>Ait Abdelmalik</span></h1>
+      <p class="role">Spécialiste en Géomatique <i>|</i> Analyste SIG<br>Géosciences &amp; Environnement</p>
+      <div class="hero-row">
+      <p class="where">
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>
+        Casablanca, Maroc
+      </p>
+
+      <nav class="socials" aria-label="Réseaux sociaux et contact">
+        <a href="https://www.linkedin.com/in/mohamed-ait-abdelmalik-a7b468195/" target="_blank" rel="noopener" title="LinkedIn" aria-label="LinkedIn">
+          <img src="https://cdn.jsdelivr.net/npm/simple-icons@11.14.0/icons/linkedin.svg" alt="" width="18" height="18"></a>
+        <a href="https://github.com/mohamedaitabdelmalik" target="_blank" rel="noopener" title="GitHub" aria-label="GitHub">
+          <img src="https://cdn.jsdelivr.net/npm/simple-icons@11.14.0/icons/github.svg" alt="" width="18" height="18"></a>
+        <a href="https://x.com/MoAitAbdelmalik" target="_blank" rel="noopener" title="Twitter / X" aria-label="Twitter / X">
+          <img src="https://cdn.jsdelivr.net/npm/simple-icons@11.14.0/icons/x.svg" alt="" width="16" height="16"></a>
+        <a href="https://mohamedaitabdelmalik.netlify.app/" target="_blank" rel="noopener" title="Portfolio" aria-label="Portfolio">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c2.8 3 4 6 4 9.5s-1.2 6.5-4 9.5c-2.8-3-4-6-4-9.5s1.2-6.5 4-9.5z"/></svg></a>
+        <a href="mailto:mohamed.aitabdelmalik@gmail.com" title="E-mail" aria-label="E-mail">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 7 8.5 6.5L20.5 7"/></svg></a>
+        <a href="tel:+212651853618" title="+212 6 51 85 36 18" aria-label="Téléphone">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.920v3a2 2 0 0 1-2.180 2 19.790 19.790 0 0 1-8.630-3.070 19.5 19.5 0 0 1-6-6 19.790 19.790 0 0 1-3.070-8.670A2 2 0 0 1 4.110 2h3a2 2 0 0 1 2 1.720 12.840 12.840 0 0 0 .7 2.810 2 2 0 0 1-.45 2.110L8.090 9.910a16 16 0 0 0 6 6l1.270-1.270a2 2 0 0 1 2.110-.45 12.840 12.840 0 0 0 2.810.7A2 2 0 0 1 22 16.920z"/></svg></a>
+      </nav>
+      </div>
+    </header>
+
+    <div class="tabs" role="tablist" aria-label="Sections">
+      <button role="tab" class="tab on" data-tab="projet" aria-selected="true">Projet</button>
+      <button role="tab" class="tab" data-tab="couches" aria-selected="false">Couches OGC</button>
+      <button role="tab" class="tab" data-tab="outils" aria-selected="false">Outils</button>
+    </div>
+
+    <div class="scroll">
+
+      <!-- ===== TAB : PROJET ===== -->
+      <div class="pane on" id="pane-projet" role="tabpanel">
+        <section class="block">
+          <h2 class="block-title">À propos du projet</h2>
+          <p class="lead">Une carte web interactive de la région <strong>Casablanca-Settat</strong>, du fond de carte jusqu’aux services OGC.</p>
+          <p class="desc">
+            Ce mini-projet explore la chaîne complète du webmapping avec <strong>Leaflet</strong> :
+            fonds de carte commutables, communes et provinces en <strong>GeoJSON</strong> (popup à deux champs),
+            coordonnées du curseur en temps réel, <strong>dessin de polygones</strong> avec Geoman
+            et interrogation d’entités par clic. Un module dédié permet de brancher n’importe quelle couche
+            <strong>WMS</strong> ou <strong>WFS</strong> publiée par <strong>GeoServer</strong>
+            en saisissant simplement l’URL du serveur et le nom de la couche.
+          </p>
+          <div class="stack">
+            <span>Leaflet</span><span>GeoJSON</span><span>GeoServer</span><span>PostGIS</span><span>WMS</span><span>WFS</span><span>Geoman</span><span>QGIS</span>
+          </div>
+        </section>
+
+        <section class="stats" aria-label="Chiffres clés">
+          <div class="stat"><b id="stat-communes" data-count="0">–</b><span>communes</span></div>
+          <div class="stat"><b id="stat-provinces" data-count="0">–</b><span>provinces</span></div>
+          <div class="stat"><b id="stat-pop">–</b><span>habitants</span></div>
+        </section>
+
+        <section class="block">
+          <h2 class="block-title">Fonctionnalités</h2>
+          <ol class="features">
+            <li><span class="n">01</span><div><b>Basemap</b><small>2 fonds : OpenStreetMap et CartoDB Positron, via le contrôle des couches</small></div></li>
+            <li><span class="n">02</span><div><b>GeoJSON</b><small>Polygones des communes, popup à 2 champs (onEachFeature)</small></div></li>
+            <li><span class="n">03</span><div><b>GeoServer WMS / WFS</b><small>Saisie de l’URL + nom de couche dans l’onglet « Couches OGC »</small></div></li>
+            <li><span class="n">04</span><div><b>Live HUD</b><small>Coordonnées du curseur en temps réel</small></div></li>
+            <li><span class="n">05</span><div><b>Dessin</b><small>Geoman : Draw Polygon (aire et périmètre)</small></div></li>
+            <li><span class="n">06</span><div><b>Bonus · GetFeatureInfo</b><small>Interrogation d’entités (WMS GetFeatureInfo, WFS, GeoJSON)</small></div></li>
+          </ol>
+        </section>
+
+        <section class="block">
+          <h2 class="block-title">Légende · population par commune</h2>
+          <ul id="legend" class="legend"></ul>
+        </section>
+      </div>
+
+      <!-- ===== TAB : COUCHES OGC ===== -->
+      <div class="pane" id="pane-couches" role="tabpanel" hidden>
+        <section class="block">
+          <h2 class="block-title">Ajouter une couche GeoServer</h2>
+          <form id="layerForm" autocomplete="off">
+            <div class="seg" role="radiogroup" aria-label="Type de service">
+              <label><input type="radio" name="svc" value="WMS" checked><span>WMS <small>image</small></span></label>
+              <label><input type="radio" name="svc" value="WFS"><span>WFS <small>vecteur</small></span></label>
+            </div>
+
+            <label class="field">
+              <span>URL du serveur</span>
+              <input id="lyUrl" type="url" required value="http://localhost:8080/geoserver/ows" placeholder="http://localhost:8080/geoserver/ows">
+            </label>
+
+            <label class="field">
+              <span>Nom de la couche <em>workspace:couche</em></span>
+              <div class="row">
+                <input id="lyName" list="capsList" required placeholder="webmapping:communes">
+                <button type="button" id="capsBtn" class="ghost" title="Lire GetCapabilities et lister les couches du serveur">Lister</button>
+              </div>
+              <datalist id="capsList"></datalist>
+            </label>
+
+            <label class="field">
+              <span>Titre affiché <em>optionnel</em></span>
+              <input id="lyTitle" placeholder="Ex. : Communes (PostGIS)">
+            </label>
+
+            <button type="submit" class="primary">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+              Ajouter à la carte
+            </button>
+            <p id="formMsg" class="hint" role="status"></p>
+          </form>
+        </section>
+
+        <section class="block">
+          <h2 class="block-title">Couches ajoutées <span id="lyCount" class="count">0</span></h2>
+          <ul id="layerList" class="layer-list"></ul>
+          <p id="layerEmpty" class="empty">Aucune couche pour l’instant. Renseignez l’URL de GeoServer et le nom d’une couche, puis cliquez sur « Ajouter à la carte ».</p>
+        </section>
+
+        <section class="block note">
+          <h2 class="block-title">Bon à savoir</h2>
+          <ul>
+            <li>Endpoint typique : <code>http://localhost:8080/geoserver/ows</code> (ou <code>/wms</code>, <code>/wfs</code>).</li>
+            <li>Si le chargement échoue, activez le <b>CORS</b> dans GeoServer (Tomcat : <code>CorsFilter</code> dans <code>web.xml</code>).</li>
+            <li>Une page en <code>https</code> ne peut pas appeler un serveur en <code>http</code> (contenu mixte).</li>
+          </ul>
+        </section>
+      </div>
+
+      <!-- ===== TAB : OUTILS ===== -->
+      <div class="pane" id="pane-outils" role="tabpanel" hidden>
+        <section class="block">
+          <h2 class="block-title">Rechercher une commune</h2>
+          <div class="search">
+            <input id="searchInput" list="communeList" type="search" placeholder="Ex. : Settat, Berrechid, Mohammedia…" autocomplete="off" aria-label="Rechercher une commune">
+            <button id="searchButton" type="button" class="primary sm">Aller</button>
+          </div>
+          <datalist id="communeList"></datalist>
+          <p id="searchMsg" class="hint" role="status"></p>
+        </section>
+
+        <section class="block">
+          <h2 class="block-title">Dessin</h2>
+          <p class="desc small">Utilisez l’outil polygone en haut à gauche de la carte : l’aire, le périmètre et les communes incluses s’affichent dans la popup.</p>
+          <button id="clearDraw" type="button" class="ghost wide">Effacer les dessins (<span id="drawCount">0</span>)</button>
+        </section>
+
+        <section class="block">
+          <h2 class="block-title">Bonus · GetFeatureInfo</h2>
+          <p class="desc small">Activez le mode puis cliquez sur la carte : les communes, les couches WFS chargées et les couches WMS visibles sont interrogées.</p>
+          <button id="infoToggle" type="button" class="toggle wide" aria-pressed="false">Activer l’interrogation</button>
+        </section>
+
+        <section id="inspector" class="block inspector" hidden>
+          <h2 class="block-title">Résultat de l’interrogation</h2>
+          <div id="inspectorBody"></div>
+        </section>
+      </div>
+    </div>
+
+    <footer class="panel-foot">
+      <div>
+        <b>Mohamed Ait Abdelmalik</b>
+        <a href="mailto:mohamed.aitabdelmalik@gmail.com">mohamed.aitabdelmalik@gmail.com</a>
+        <a href="tel:+212651853618">+212 6 51 85 36 18</a>
+      </div>
+      <img src="images/fsbm-logo.png" alt="Logo FSBM — Université Hassan II de Casablanca">
+    </footer>
+  </aside>
+
+  <!-- ============ CARTE ============ -->
+  <main class="map-wrap">
+    <div id="map" aria-label="Carte interactive de la région Casablanca-Settat"></div>
+  </main>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"
+        integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/@geoman-io/leaflet-geoman-free@2.17.0/dist/leaflet-geoman.min.js"></script>
+<script src="data/communes.js"></script>
+<script src="data/provinces.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
